@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" id="theme-color-meta" content="#071633">
+    <meta name="theme-color" id="theme-color-meta" content="#040d1f">
     <title>E-Rapor Central Portal — Satu Portal, Banyak Sekolah</title>
 
     <!-- Favicon SVG menyerupai logo E-Rapor Central Portal -->
@@ -11,142 +11,150 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        /* --- Variabel Warna: Mode Malam (Selaras Hero E-Rapor Central Portal) --- */
+        /* =====================================================================
+           VARIABEL TEMA — SELARAS DENGAN E-RAPOR CENTRAL PORTAL
+           ===================================================================== */
         :root {
-            --bg-color-1: #06142e;
-            --bg-color-2: #0d2f6e;
+            /* Mode Malam / Dark Cloud Infrastructure (Otomatis 18.00 - 05.59) */
+            --bg-base: #040d1f;
+            --bg-deep: #07193a;
+            --bg-royal: #0d3278;
             --text-primary: #ffffff;
-            --text-secondary: rgba(226, 236, 255, 0.78);
+            --text-secondary: rgba(219, 234, 254, 0.78);
+            --text-muted: rgba(148, 184, 238, 0.65);
 
             --brand-navy: #0b2559;
             --brand-royal: #144ce6;
-            --color-aqua: #38bdf8;
-            --color-purple: #1d4ed8;
+            --color-cyan: #38bdf8;
+            --color-blue: #2563eb;
+            --color-indigo: #6366f1;
             --color-success: #22c55e;
 
-            --card-bg: rgba(9, 28, 66, 0.56);
-            --card-border: rgba(147, 197, 253, 0.18);
-            --border-spinner: rgba(147, 197, 253, 0.14);
-            --bg-progress: rgba(255, 255, 255, 0.1);
-            --shadow-neon: 0 0 22px rgba(56, 189, 248, 0.35);
-            --grid-color: rgba(147, 197, 253, 0.06);
-            --shape-opacity: 0.28;
+            --card-bg: rgba(7, 22, 52, 0.7);
+            --card-border: rgba(147, 197, 253, 0.22);
+            --card-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.08) inset;
 
-            /* Biarkan 0px bila banner peringatan Google tidak muncul di akun Anda.
-               Jika banner muncul dan ingin disembunyikan, ubah menjadi 40px atau 44px. */
+            --rack-bg: rgba(10, 30, 68, 0.56);
+            --rack-border: rgba(96, 165, 250, 0.22);
+            --rack-slot: rgba(15, 45, 96, 0.68);
+            --rack-bar: rgba(148, 184, 238, 0.22);
+
+            --grid-line: rgba(56, 189, 248, 0.11);
+            --horizon-glow: rgba(56, 189, 248, 0.42);
+            --orb-opacity: 0.34;
+            --circuit-stroke: rgba(56, 189, 248, 0.24);
+            --circuit-pulse: #38bdf8;
+            --circuit-pulse-2: #22c55e;
+
+            --hud-bg: rgba(7, 24, 58, 0.64);
+            --hud-border: rgba(96, 165, 250, 0.24);
+            --hud-text: rgba(219, 234, 254, 0.88);
+
+            --border-spinner: rgba(147, 197, 253, 0.15);
+            --bg-progress: rgba(255, 255, 255, 0.1);
+            --shadow-neon: 0 0 26px rgba(56, 189, 248, 0.38);
+
+            --canvas-node: 56, 189, 248;
+            --canvas-node-alt: 34, 197, 94;
+            --canvas-link: 96, 165, 250;
+            --canvas-packet: 125, 211, 252;
+            --canvas-alpha-mult: 1;
+
+            /* Ubah ke 40px - 44px jika banner peringatan Google muncul di akun Anda */
             --banner-offset: 0px;
         }
 
-        /* --- Variabel Warna: Mode Siang (Selaras Header & Kartu Daftar Sekolah) --- */
+        /* Mode Siang / Enterprise Bright Cloud (Otomatis 06.00 - 17.59) */
         :root.light-theme {
-            --bg-color-1: #eef4fc;
-            --bg-color-2: #ffffff;
+            --bg-base: #eaf1fb;
+            --bg-deep: #f4f8fe;
+            --bg-royal: #d4e5fc;
             --text-primary: #0a1f44;
-            --text-secondary: #475569;
+            --text-secondary: #3b4f6e;
+            --text-muted: #64748b;
 
             --brand-navy: #0b2559;
             --brand-royal: #144ce6;
-            --color-aqua: #144ce6;
-            --color-purple: #0284c7;
+            --color-cyan: #0284c7;
+            --color-blue: #144ce6;
+            --color-indigo: #4f46e5;
             --color-success: #16a34a;
 
-            --card-bg: rgba(255, 255, 255, 0.82);
-            --card-border: rgba(11, 37, 89, 0.1);
-            --border-spinner: rgba(20, 76, 230, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --card-border: rgba(20, 76, 230, 0.16);
+            --card-shadow: 0 28px 65px -24px rgba(11, 37, 89, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+
+            --rack-bg: rgba(255, 255, 255, 0.64);
+            --rack-border: rgba(20, 76, 230, 0.16);
+            --rack-slot: rgba(226, 236, 252, 0.86);
+            --rack-bar: rgba(11, 37, 89, 0.14);
+
+            --grid-line: rgba(20, 76, 230, 0.085);
+            --horizon-glow: rgba(20, 76, 230, 0.22);
+            --orb-opacity: 0.2;
+            --circuit-stroke: rgba(20, 76, 230, 0.2);
+            --circuit-pulse: #144ce6;
+            --circuit-pulse-2: #16a34a;
+
+            --hud-bg: rgba(255, 255, 255, 0.76);
+            --hud-border: rgba(20, 76, 230, 0.16);
+            --hud-text: #1e3a8a;
+
+            --border-spinner: rgba(20, 76, 230, 0.12);
             --bg-progress: rgba(11, 37, 89, 0.09);
-            --shadow-neon: 0 10px 26px rgba(20, 76, 230, 0.18);
-            --grid-color: rgba(11, 37, 89, 0.045);
-            --shape-opacity: 0.16;
+            --shadow-neon: 0 12px 28px rgba(20, 76, 230, 0.2);
+
+            --canvas-node: 20, 76, 230;
+            --canvas-node-alt: 22, 163, 74;
+            --canvas-link: 37, 99, 235;
+            --canvas-packet: 2, 132, 199;
+            --canvas-alpha-mult: 0.8;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             outline: none;
         }
 
-        body, html {
+        html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-color-1);
-            transition: background-color 0.6s ease;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             -webkit-font-smoothing: antialiased;
         }
 
-        /* --- Efek Latar Belakang --- */
-        .bg-animations {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .bg-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at center, black 42%, transparent 95%);
-            -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 95%);
-        }
-
-        .shape {
-            position: absolute;
-            background: linear-gradient(135deg, var(--color-aqua), var(--brand-royal));
-            border-radius: 50%;
-            filter: blur(95px);
-            opacity: var(--shape-opacity);
-            animation: floatShapes 22s infinite ease-in-out;
-        }
-
-        .shape:nth-child(2) {
-            width: 42vw;
-            height: 42vw;
-            min-width: 300px;
-            min-height: 300px;
-            top: -12%;
-            left: -10%;
-            animation-duration: 24s;
-        }
-
-        .shape:nth-child(3) {
-            width: 36vw;
-            height: 36vw;
-            min-width: 260px;
-            min-height: 260px;
-            bottom: -10%;
-            right: -6%;
-            background: var(--color-purple);
-            animation-delay: -6s;
-            animation-duration: 20s;
-        }
-
-        @keyframes floatShapes {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(4vw, 5vw) scale(1.08); }
-            66% { transform: translate(-3vw, 3vw) scale(0.94); }
-        }
-
-        /* --- Layar Loading Utama --- */
+        /* =====================================================================
+           LAYAR LOADER & ARSITEKTUR BACKGROUND CLOUD SERVER
+           ===================================================================== */
         #loader-wrapper {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 75% 25%, var(--bg-color-2) 0%, var(--bg-color-1) 75%);
+            z-index: 9999;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            z-index: 9999;
-            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;
+            padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 85% 70% at 80% 18%, var(--bg-royal) 0%, transparent 62%),
+                radial-gradient(ellipse 75% 60% at 15% 85%, rgba(37, 99, 235, 0.26) 0%, transparent 60%),
+                radial-gradient(circle at 50% 45%, var(--bg-deep) 0%, var(--bg-base) 100%);
+            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s ease;
+        }
+
+        :root.light-theme #loader-wrapper {
+            background:
+                radial-gradient(ellipse 85% 70% at 80% 18%, var(--bg-royal) 0%, transparent 62%),
+                radial-gradient(ellipse 75% 60% at 15% 85%, rgba(20, 76, 230, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 50% 45%, var(--bg-deep) 0%, var(--bg-base) 100%);
         }
 
         #loader-wrapper.is-hidden {
@@ -155,35 +163,627 @@
             pointer-events: none;
         }
 
+        /* --- Layer 1: Volumetric Ambient Orbs --- */
+        .cloud-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: var(--orb-opacity);
+            will-change: transform;
+        }
+
+        .orb-a {
+            width: 44vw;
+            height: 44vw;
+            min-width: 320px;
+            min-height: 320px;
+            top: -16%;
+            left: -10%;
+            background: radial-gradient(circle, var(--color-cyan), var(--brand-royal) 65%, transparent);
+            animation: driftA 18s ease-in-out infinite alternate;
+        }
+
+        .orb-b {
+            width: 42vw;
+            height: 42vw;
+            min-width: 300px;
+            min-height: 300px;
+            bottom: -18%;
+            right: -8%;
+            background: radial-gradient(circle, var(--color-blue), var(--color-indigo) 62%, transparent);
+            animation: driftB 22s ease-in-out infinite alternate;
+        }
+
+        .orb-c {
+            width: 24vw;
+            height: 24vw;
+            min-width: 190px;
+            min-height: 190px;
+            top: 40%;
+            left: 56%;
+            opacity: calc(var(--orb-opacity) * 0.55);
+            background: radial-gradient(circle, var(--color-success), transparent 72%);
+            animation: driftC 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftA { to { transform: translate(8vw, 7vh) scale(1.12); } }
+        @keyframes driftB { to { transform: translate(-7vw, -8vh) scale(1.1); } }
+        @keyframes driftC { to { transform: translate(-10vw, -6vh) scale(0.88); } }
+
+        /* --- Layer 2: 3D Perspective Data Center Floor Grid + Horizon Glow --- */
+        .horizon-glow {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 44%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 5%, var(--horizon-glow) 50%, transparent 95%);
+            box-shadow: 0 0 28px 6px var(--horizon-glow);
+            opacity: 0.6;
+        }
+
+        .cyber-floor {
+            position: absolute;
+            left: -25%;
+            right: -25%;
+            bottom: -10%;
+            height: 55%;
+            perspective: 520px;
+            overflow: hidden;
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 58%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 58%, transparent 100%);
+        }
+
+        .cyber-floor-grid {
+            position: absolute;
+            inset: -40% 0 0 0;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            transform: rotateX(68deg);
+            transform-origin: center top;
+            animation: gridScroll 10s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 56px; }
+        }
+
+        .bg-dot-matrix {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(var(--grid-line) 1.25px, transparent 1.25px);
+            background-size: 34px 34px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, rgba(0, 0, 0, 0.6) 20%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, rgba(0, 0, 0, 0.6) 20%, transparent 100%);
+        }
+
+        /* Fiber-optic light beams melintas */
+        .fiber-lanes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .fiber-beam {
+            position: absolute;
+            height: 1.5px;
+            width: 240px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--color-cyan), rgba(255, 255, 255, 0.92), transparent);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .fiber-beam.b1 { top: 16%; left: -240px; animation: beamRight 7.5s linear infinite; }
+        .fiber-beam.b2 { top: 32%; right: -240px; animation: beamLeft 9.5s linear 2.2s infinite; background: linear-gradient(270deg, transparent, var(--color-success), rgba(255, 255, 255, 0.8), transparent); }
+        .fiber-beam.b3 { top: 68%; left: -240px; animation: beamRight 8.5s linear 4s infinite; width: 300px; }
+        .fiber-beam.b4 { top: 82%; right: -240px; animation: beamLeft 11s linear 1.2s infinite; width: 220px; }
+
+        @keyframes beamRight {
+            0% { transform: translateX(0); opacity: 0; }
+            12% { opacity: 0.72; }
+            85% { opacity: 0.52; }
+            100% { transform: translateX(calc(100vw + 480px)); opacity: 0; }
+        }
+        @keyframes beamLeft {
+            0% { transform: translateX(0); opacity: 0; }
+            12% { opacity: 0.65; }
+            85% { opacity: 0.45; }
+            100% { transform: translateX(calc(-100vw - 480px)); opacity: 0; }
+        }
+
+        /* --- Layer 3: Canvas Jaringan Node & Paket Data --- */
+        #network-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- Layer 4: Arsitektur Server Rack & Cloud Tunnel --- */
+        .cloud-topology {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4.5vw;
+            overflow: hidden;
+        }
+
+        .circuit-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .circuit-base {
+            fill: none;
+            stroke: var(--circuit-stroke);
+            stroke-width: 1.5;
+            stroke-dasharray: 6 7;
+        }
+
+        .circuit-flow {
+            fill: none;
+            stroke: var(--circuit-pulse);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 20 138;
+            animation: circuitDash 3.6s linear infinite;
+            filter: drop-shadow(0 0 6px var(--circuit-pulse));
+        }
+
+        .circuit-flow.green {
+            stroke: var(--circuit-pulse-2);
+            stroke-dasharray: 14 158;
+            animation-duration: 4.4s;
+            animation-delay: -1.4s;
+            filter: drop-shadow(0 0 6px var(--circuit-pulse-2));
+        }
+
+        .circuit-flow.slow {
+            animation-duration: 5.2s;
+            animation-delay: -2.6s;
+        }
+
+        @keyframes circuitDash {
+            from { stroke-dashoffset: 316; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Server Rack Cluster (Kiri) */
+        .server-cluster {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 205px;
+            padding: 18px 16px;
+            border-radius: 20px;
+            background: var(--rack-bg);
+            border: 1px solid var(--rack-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.45);
+            opacity: 0.82;
+            transform: perspective(700px) rotateY(10deg);
+            animation: rackFloat 6.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes rackFloat {
+            from { transform: perspective(700px) rotateY(10deg) translateY(-6px); }
+            to { transform: perspective(700px) rotateY(6deg) translateY(8px); }
+        }
+
+        .cluster-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .rack-unit {
+            position: relative;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--rack-slot);
+            border: 1px solid var(--rack-border);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .rack-unit::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.16), transparent);
+            transform: translateX(-100%);
+            animation: rackScan 4.2s ease-in-out infinite;
+        }
+
+        .rack-unit:nth-child(3)::after { animation-delay: 1.4s; }
+        .rack-unit:nth-child(4)::after { animation-delay: 2.8s; }
+
+        @keyframes rackScan {
+            0%, 38% { transform: translateX(-100%); }
+            82%, 100% { transform: translateX(120%); }
+        }
+
+        .led-group {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .rack-led {
+            width: 6.5px;
+            height: 6.5px;
+            border-radius: 50%;
+            background: var(--color-success);
+            box-shadow: 0 0 8px var(--color-success);
+            animation: ledBlink 1.8s ease-in-out infinite;
+        }
+
+        .rack-led.blue {
+            background: var(--color-cyan);
+            box-shadow: 0 0 8px var(--color-cyan);
+            animation-delay: 0.6s;
+        }
+
+        .rack-led.dim {
+            animation-duration: 2.6s;
+            animation-delay: 1.1s;
+        }
+
+        @keyframes ledBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        .rack-lines {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .rack-bar {
+            height: 4px;
+            border-radius: 999px;
+            background: var(--rack-bar);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rack-bar > span {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--brand-royal), var(--color-cyan));
+            animation: loadMeter 3.2s ease-in-out infinite alternate;
+        }
+
+        .rack-bar.green > span {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+            animation-duration: 2.4s;
+        }
+
+        .rack-bar.short { width: 64%; }
+
+        @keyframes loadMeter {
+            0% { width: 22%; }
+            50% { width: 82%; }
+            100% { width: 48%; }
+        }
+
+        /* Cloud Tunnel Hub (Kanan) */
+        .cloud-hub {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            display: grid;
+            place-items: center;
+            opacity: 0.86;
+            animation: hubFloat 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes hubFloat {
+            from { transform: translateY(6px); }
+            to { transform: translateY(-8px); }
+        }
+
+        .hub-ring {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hub-ring.r1 {
+            inset: 0;
+            border: 1.5px dashed var(--circuit-stroke);
+            animation: spinSlow 24s linear infinite;
+        }
+
+        .hub-ring.r2 {
+            inset: 22px;
+            border: 1.5px solid transparent;
+            border-top-color: var(--color-cyan);
+            border-bottom-color: var(--brand-royal);
+            opacity: 0.68;
+            animation: spinReverse 10s linear infinite;
+        }
+
+        .hub-ring.r3 {
+            inset: 42px;
+            border: 1px solid var(--rack-border);
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 72%);
+            animation: hubPulse 3.2s ease-in-out infinite;
+        }
+
+        .hub-ping {
+            position: absolute;
+            inset: 46px;
+            border-radius: 50%;
+            border: 1.5px solid var(--color-cyan);
+            opacity: 0;
+            animation: radarPing 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        .hub-ping.p2 { animation-delay: 1.9s; }
+
+        @keyframes radarPing {
+            0% { transform: scale(0.75); opacity: 0.65; }
+            100% { transform: scale(1.95); opacity: 0; }
+        }
+
+        @keyframes hubPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        .hub-core {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 30% 30%, #3b82f6, var(--brand-royal) 60%, var(--brand-navy));
+            border: 2px solid rgba(186, 230, 253, 0.48);
+            box-shadow: 0 0 42px rgba(37, 99, 235, 0.56), inset 0 2px 10px rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+        }
+
+        .hub-core svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .hub-caption {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--hud-text);
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--hud-bg);
+            border: 1px solid var(--hud-border);
+            backdrop-filter: blur(8px);
+        }
+
+        /* --- Layer 5: Corner HUD & Theme Switcher --- */
+        .top-hud {
+            position: fixed;
+            top: max(18px, env(safe-area-inset-top));
+            left: 22px;
+            right: 22px;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .hud-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: var(--hud-bg);
+            border: 1px solid var(--hud-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--hud-text);
+            text-transform: uppercase;
+            pointer-events: auto;
+        }
+
+        .hud-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--color-success);
+            box-shadow: 0 0 8px var(--color-success);
+            animation: ledBlink 1.5s ease-in-out infinite;
+        }
+
+        .signal-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 11px;
+        }
+
+        .signal-bars span {
+            width: 2.5px;
+            border-radius: 2px;
+            background: var(--color-cyan);
+            transform-origin: bottom;
+            animation: eqBounce 1.1s ease-in-out infinite alternate;
+        }
+        .signal-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+        .signal-bars span:nth-child(2) { height: 9px; animation-delay: 0.2s; }
+        .signal-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+        .signal-bars span:nth-child(4) { height: 11px; animation-delay: 0.6s; }
+
+        @keyframes eqBounce {
+            0% { transform: scaleY(0.35); opacity: 0.55; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--hud-border);
+            background: var(--hud-bg);
+            color: var(--hud-text);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.08);
+            border-color: var(--color-cyan);
+        }
+
+        .theme-toggle svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .bottom-hud {
+            position: fixed;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            left: 22px;
+            right: 22px;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* =====================================================================
+           KARTU LOADER UTAMA (GLASSMORPHISM + BORDER SHIMMER)
+           ===================================================================== */
+        .card-shell {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 420px;
+            padding: 1.5px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), var(--card-border) 38%, rgba(20, 76, 230, 0.25) 68%, rgba(34, 197, 94, 0.45));
+            background-size: 240% 240%;
+            animation: borderGlow 6s ease infinite, cardEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+            box-shadow: var(--card-shadow);
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
         .loader-content {
             position: relative;
-            z-index: 2;
             width: 100%;
-            max-width: 410px;
-            padding: 40px 30px 34px;
-            border-radius: 24px;
+            padding: 40px 30px 32px;
+            border-radius: 24.5px;
             background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 24px 60px -20px rgba(6, 20, 46, 0.45);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+            overflow: hidden;
         }
 
-        @keyframes cardEntrance {
-            from { opacity: 0; transform: translateY(18px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        .loader-content::before {
+            content: "";
+            position: absolute;
+            top: -60%;
+            left: -75%;
+            width: 58%;
+            height: 220%;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+            transform: rotate(22deg);
+            animation: cardSheen 6.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes cardSheen {
+            0%, 58% { left: -75%; }
+            100% { left: 145%; }
         }
 
         /* --- Animasi Spinner + Logo E --- */
         .loading-icon-container {
             position: relative;
-            width: 96px;
-            height: 96px;
+            width: 100px;
+            height: 100px;
             margin-bottom: 24px;
             display: flex;
             justify-content: center;
@@ -195,10 +795,10 @@
             width: 100%;
             height: 100%;
             border: 2.5px solid var(--border-spinner);
-            border-top: 2.5px solid var(--color-aqua);
+            border-top: 2.5px solid var(--color-cyan);
             border-bottom: 2.5px solid var(--brand-royal);
             border-radius: 50%;
-            animation: spin 1.6s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
+            animation: spinSlow 1.8s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
             box-shadow: var(--shadow-neon);
         }
 
@@ -207,56 +807,74 @@
             width: 76%;
             height: 76%;
             border: 2px solid var(--border-spinner);
-            border-left: 2px solid var(--color-purple);
-            border-right: 2px solid var(--color-aqua);
+            border-left: 2px solid var(--color-indigo);
+            border-right: 2px solid var(--color-cyan);
             border-radius: 50%;
-            animation: spinReverse 1.2s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+            animation: spinReverse 1.3s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+        }
+
+        .orbit-track {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            animation: spinSlow 4s linear infinite;
+            pointer-events: none;
+        }
+
+        .orbit-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--color-cyan);
+            box-shadow: 0 0 12px var(--color-cyan);
         }
 
         .loading-logo-center {
             position: relative;
-            width: 48px;
-            height: 48px;
-            border-radius: 13px;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
             background: linear-gradient(145deg, var(--brand-royal), var(--brand-navy));
             color: #ffffff;
-            font-size: 1.55rem;
+            font-size: 1.65rem;
             font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 22px rgba(11, 37, 89, 0.42);
-            animation: pulseCenter 2s ease-in-out infinite;
+            box-shadow: 0 12px 26px rgba(11, 37, 89, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            animation: pulseCenter 2.2s ease-in-out infinite;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes spinReverse {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(-360deg); }
-        }
-        @keyframes pulseCenter {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+        @keyframes pulseCenter { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
         /* --- Tipografi --- */
         .loading-title {
-            font-size: clamp(1.28rem, 4vw, 1.5rem);
+            font-size: clamp(1.3rem, 4vw, 1.54rem);
             font-weight: 800;
             margin-bottom: 6px;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, var(--text-primary) 35%, var(--color-aqua));
+            letter-spacing: -0.025em;
+            background: linear-gradient(125deg, var(--text-primary) 30%, var(--color-cyan) 78%, var(--text-primary));
+            background-size: 220% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
+            animation: titleShimmer 4.5s linear infinite;
+        }
+
+        @keyframes titleShimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -20% center; }
         }
 
         .loading-subtitle {
-            font-size: 0.86rem;
+            font-size: 0.87rem;
             font-weight: 500;
             color: var(--text-secondary);
             margin-bottom: 18px;
@@ -265,24 +883,24 @@
         .online-badge {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 5px 12px;
+            gap: 8px;
+            padding: 6px 13px;
             border-radius: 999px;
             font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: var(--color-aqua);
-            background: rgba(20, 76, 230, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--color-cyan);
+            background: rgba(20, 76, 230, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.32);
             margin-bottom: 22px;
             transition: all 0.35s ease;
         }
 
         .online-badge.is-ready {
             color: var(--color-success);
-            background: rgba(22, 163, 74, 0.14);
-            border-color: rgba(34, 197, 94, 0.38);
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(34, 197, 94, 0.42);
         }
 
         .status-dot {
@@ -291,50 +909,98 @@
             border-radius: 50%;
             background: currentColor;
             box-shadow: 0 0 8px currentColor;
-            animation: dotBlink 1.3s ease-in-out infinite;
+            animation: ledBlink 1.3s ease-in-out infinite;
         }
 
         .online-badge.is-ready .status-dot {
             animation: none;
         }
 
-        @keyframes dotBlink {
-            0%, 100% { opacity: 0.45; transform: scale(0.9); }
-            50% { opacity: 1; transform: scale(1.2); }
+        /* --- Stepper status server ringkas --- */
+        .step-indicators {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .step-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 5px 6px;
+            border-radius: 9px;
+            background: var(--bg-progress);
+            border: 1px solid transparent;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.35s ease;
+        }
+
+        .step-chip .mini-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.55;
+        }
+
+        .step-chip.is-active {
+            color: var(--color-cyan);
+            border-color: rgba(56, 189, 248, 0.34);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .step-chip.is-active .mini-dot {
+            opacity: 1;
+            box-shadow: 0 0 6px currentColor;
+        }
+
+        .step-chip.is-done {
+            color: var(--color-success);
+            border-color: rgba(34, 197, 94, 0.3);
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .step-chip.is-done .mini-dot {
+            opacity: 1;
         }
 
         /* --- Progress Bar Full Animasi --- */
         .progress-container {
             width: 100%;
-            height: 9px;
+            height: 10px;
             background-color: var(--bg-progress);
             border-radius: 999px;
             overflow: hidden;
             position: relative;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.26);
         }
 
         .progress-bar {
             position: relative;
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--brand-royal), var(--color-aqua), var(--brand-royal));
+            background: linear-gradient(90deg, var(--brand-royal), var(--color-cyan), var(--brand-royal));
             background-size: 200% 100%;
             border-radius: 999px;
             transition: width 0.25s cubic-bezier(0.1, 0.5, 0.3, 1);
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.56);
             animation: gradientMove 2s linear infinite;
             overflow: hidden;
         }
 
-        /* Kilau bergerak (shimmer) di atas bar */
         .progress-bar::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
             transform: translateX(-100%);
-            animation: barShine 1.5s ease-in-out infinite;
+            animation: barShine 1.45s ease-in-out infinite;
         }
 
         .progress-bar.is-ready::after {
@@ -352,7 +1018,7 @@
         }
         @keyframes successPulse {
             0% { box-shadow: 0 0 12px var(--color-success); }
-            50% { box-shadow: 0 0 28px var(--color-success); }
+            50% { box-shadow: 0 0 30px var(--color-success); }
             100% { box-shadow: 0 0 12px var(--color-success); }
         }
 
@@ -366,7 +1032,7 @@
         }
 
         .loading-status {
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             color: var(--text-secondary);
             font-weight: 500;
             text-align: left;
@@ -376,11 +1042,11 @@
         }
 
         .progress-text {
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--color-aqua);
+            font-weight: 700;
+            color: var(--color-cyan);
             font-variant-numeric: tabular-nums;
-            letter-spacing: 0.04em;
             flex-shrink: 0;
         }
 
@@ -392,17 +1058,17 @@
         .launch-btn {
             display: none;
             width: 100%;
-            margin-top: 24px;
+            margin-top: 22px;
             padding: 13px 26px;
             font-family: inherit;
             font-size: 0.92rem;
             font-weight: 700;
             color: #ffffff;
             background: linear-gradient(135deg, #144ce6, #0b2c86);
-            border: none;
-            border-radius: 12px;
+            border: 1px solid rgba(147, 197, 253, 0.28);
+            border-radius: 13px;
             cursor: pointer;
-            box-shadow: 0 10px 24px -6px rgba(20, 76, 230, 0.55);
+            box-shadow: 0 12px 28px -6px rgba(20, 76, 230, 0.6);
             transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -412,7 +1078,7 @@
         .launch-btn:hover {
             transform: translateY(-2px);
             filter: brightness(1.08);
-            box-shadow: 0 14px 28px -6px rgba(20, 76, 230, 0.7);
+            box-shadow: 0 16px 32px -6px rgba(20, 76, 230, 0.78);
         }
 
         .launch-btn:active {
@@ -424,7 +1090,9 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- Frame Aplikasi Utama (Inline di GitHub Pages) --- */
+        /* =====================================================================
+           FRAME APLIKASI UTAMA (INLINE DI GITHUB PAGES)
+           ===================================================================== */
         #app-frame {
             position: fixed;
             left: 0;
@@ -447,54 +1115,228 @@
             pointer-events: auto;
         }
 
+        /* =====================================================================
+           RESPONSIF UNTUK TABLET & HP
+           ===================================================================== */
+        @media (max-width: 1120px) {
+            .cloud-topology {
+                padding: 0 2vw;
+            }
+            .server-cluster,
+            .cloud-hub {
+                opacity: 0.34;
+                transform: scale(0.84);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .cloud-topology {
+                display: none;
+            }
+            .top-hud {
+                left: 14px;
+                right: 14px;
+            }
+            .hud-pill.hide-sm {
+                display: none;
+            }
+            .bottom-hud {
+                justify-content: center;
+                font-size: 0.6rem;
+            }
+            .bottom-hud span:last-child {
+                display: none;
+            }
+            .loader-content {
+                padding: 34px 22px 28px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .shape, .loading-icon, .loading-icon-inner, .loading-logo-center, .status-dot, .progress-bar, .progress-bar::after {
+            *, *::before, *::after {
                 animation: none !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Animasi Latar Belakang -->
-    <div class="bg-animations">
-        <div class="bg-grid"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-    </div>
-
-    <!-- Screen Loader Panel -->
+    <!-- Screen Loader Panel + Cloud Server Background -->
     <div id="loader-wrapper" role="status" aria-live="polite">
-        <div class="loader-content">
-            <div class="loading-icon-container">
-                <div class="loading-icon"></div>
-                <div class="loading-icon-inner"></div>
-                <div class="loading-logo-center">E</div>
+
+        <!-- Layer 1 & 2: Mesh Aurora, Horizon Glow, 3D Data Center Grid & Fiber Beams -->
+        <div class="cloud-bg" aria-hidden="true">
+            <div class="aurora-orb orb-a"></div>
+            <div class="aurora-orb orb-b"></div>
+            <div class="aurora-orb orb-c"></div>
+            <div class="bg-dot-matrix"></div>
+            <div class="horizon-glow"></div>
+            <div class="cyber-floor">
+                <div class="cyber-floor-grid"></div>
+            </div>
+            <div class="fiber-lanes">
+                <div class="fiber-beam b1"></div>
+                <div class="fiber-beam b2"></div>
+                <div class="fiber-beam b3"></div>
+                <div class="fiber-beam b4"></div>
+            </div>
+        </div>
+
+        <!-- Layer 3: Interactive Live Cloud Network Topology (Canvas) -->
+        <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+        <!-- Layer 4: Server Rack & Cloud Tunnel Vector Silhouette -->
+        <div class="cloud-topology" aria-hidden="true">
+            <svg class="circuit-svg" viewBox="0 0 1440 800" preserveAspectRatio="none">
+                <!-- Aliran data dari Node Cluster ke Portal Tengah -->
+                <path class="circuit-base" d="M 220 340 C 370 340, 420 260, 560 260" />
+                <path class="circuit-flow" d="M 220 340 C 370 340, 420 260, 560 260" />
+
+                <path class="circuit-base" d="M 220 400 C 360 400, 420 400, 540 400" />
+                <path class="circuit-flow green" d="M 220 400 C 360 400, 420 400, 540 400" />
+
+                <path class="circuit-base" d="M 220 460 C 370 460, 420 540, 560 540" />
+                <path class="circuit-flow slow" d="M 220 460 C 370 460, 420 540, 560 540" />
+
+                <!-- Aliran data dari Portal Tengah ke Cloud Tunnel Hub -->
+                <path class="circuit-base" d="M 880 260 C 1020 260, 1080 340, 1220 360" />
+                <path class="circuit-flow slow" d="M 880 260 C 1020 260, 1080 340, 1220 360" />
+
+                <path class="circuit-base" d="M 900 400 C 1030 400, 1080 400, 1210 400" />
+                <path class="circuit-flow green" d="M 900 400 C 1030 400, 1080 400, 1210 400" />
+
+                <path class="circuit-base" d="M 880 540 C 1020 540, 1080 460, 1220 440" />
+                <path class="circuit-flow" d="M 880 540 C 1020 540, 1080 460, 1220 440" />
+            </svg>
+
+            <!-- Cluster Server Rack (Kiri) -->
+            <div class="server-cluster">
+                <div class="cluster-label">
+                    <span>NODE CLUSTER</span>
+                    <span style="color: var(--color-success);">ACTIVE</span>
+                </div>
+                <div class="rack-unit">
+                    <div class="led-group">
+                        <span class="rack-led"></span>
+                        <span class="rack-led blue"></span>
+                    </div>
+                    <div class="rack-lines">
+                        <div class="rack-bar"><span></span></div>
+                        <div class="rack-bar short green"><span></span></div>
+                    </div>
+                </div>
+                <div class="rack-unit">
+                    <div class="led-group">
+                        <span class="rack-led dim"></span>
+                        <span class="rack-led blue"></span>
+                    </div>
+                    <div class="rack-lines">
+                        <div class="rack-bar green"><span></span></div>
+                        <div class="rack-bar short"><span></span></div>
+                    </div>
+                </div>
+                <div class="rack-unit">
+                    <div class="led-group">
+                        <span class="rack-led"></span>
+                        <span class="rack-led dim"></span>
+                    </div>
+                    <div class="rack-lines">
+                        <div class="rack-bar"><span></span></div>
+                        <div class="rack-bar short"><span></span></div>
+                    </div>
+                </div>
             </div>
 
-            <h1 class="loading-title">E-Rapor Central Portal</h1>
-            <p class="loading-subtitle">Satu Portal, Banyak Sekolah.</p>
-
-            <div class="online-badge" id="online-badge">
-                <span class="status-dot"></span>
-                <span id="badge-text">Memuat Portal</span>
+            <!-- Cloud Tunnel Hub (Kanan) -->
+            <div class="cloud-hub">
+                <div class="hub-ping"></div>
+                <div class="hub-ping p2"></div>
+                <div class="hub-ring r1"></div>
+                <div class="hub-ring r2"></div>
+                <div class="hub-ring r3"></div>
+                <div class="hub-core">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                        <path d="M12 12v4"></path>
+                        <path d="m10 14 2-2 2 2"></path>
+                    </svg>
+                </div>
+                <div class="hub-caption">HTTPS • CLOUD TUNNEL</div>
             </div>
+        </div>
 
-            <div class="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-container">
-                <div class="progress-bar" id="progress-bar"></div>
+        <!-- Layer 5: Top Telemetry HUD & Theme Switcher -->
+        <div class="top-hud">
+            <div class="hud-pill">
+                <span class="hud-dot"></span>
+                <span>Cloud Gateway</span>
             </div>
-
-            <div class="progress-footer">
-                <span class="loading-status" id="loading-status">Menghubungkan ke server portal…</span>
-                <span class="progress-text" id="progress-text">0%</span>
+            <div class="hud-right">
+                <div class="hud-pill hide-sm">
+                    <span class="signal-bars" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </span>
+                    <span>Encrypted Stream</span>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" title="Ganti Tema Siang / Malam" aria-label="Ganti Tema Siang / Malam">
+                    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
             </div>
+        </div>
 
-            <!-- Tombol Pemicu Inline (Satu Tab Browser) -->
-            <button type="button" class="launch-btn" id="launch-button">Masuk Aplikasi &nbsp;↗</button>
+        <!-- Layer 6: Kartu Loader Utama -->
+        <div class="card-shell">
+            <div class="loader-content">
+                <div class="loading-icon-container">
+                    <div class="orbit-track"><span class="orbit-dot"></span></div>
+                    <div class="loading-icon"></div>
+                    <div class="loading-icon-inner"></div>
+                    <div class="loading-logo-center">E</div>
+                </div>
+
+                <h1 class="loading-title">E-Rapor Central Portal</h1>
+                <p class="loading-subtitle">Satu Portal, Banyak Sekolah.</p>
+
+                <div class="online-badge" id="online-badge">
+                    <span class="status-dot"></span>
+                    <span id="badge-text">Memuat Portal</span>
+                </div>
+
+                <div class="step-indicators">
+                    <div class="step-chip" id="step-1"><span class="mini-dot"></span>Server</div>
+                    <div class="step-chip" id="step-2"><span class="mini-dot"></span>Sinkron</div>
+                    <div class="step-chip" id="step-3"><span class="mini-dot"></span>Portal</div>
+                </div>
+
+                <div class="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="progress-footer">
+                    <span class="loading-status" id="loading-status">Menghubungkan ke cloud gateway…</span>
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+
+                <!-- Tombol Pemicu Inline (Satu Tab Browser) -->
+                <button type="button" class="launch-btn" id="launch-button">Masuk Aplikasi &nbsp;↗</button>
+            </div>
+        </div>
+
+        <!-- Footer HUD -->
+        <div class="bottom-hud" aria-hidden="true">
+            <span>E-Rapor Cloud Infrastructure</span>
+            <span>Secure Web Portal • Multi-School Access</span>
         </div>
     </div>
 
-    <!-- Window Target Utama (Mendukung Parameter URL Otomatis) -->
+    <!-- Window Target Utama (Mendukung Parameter URL seperti ?page=admin) -->
     <iframe
         id="app-frame"
         title="E-Rapor Central Portal"
@@ -504,22 +1346,298 @@
     </iframe>
 
     <script>
-        // Pengaturan Tema Otomatis Berdasarkan Waktu (Siang / Malam)
-        function applyTimeBasedTheme() {
-            const currentHour = new Date().getHours();
-            const isDay = currentHour >= 6 && currentHour < 18;
-            const themeMeta = document.getElementById('theme-color-meta');
+        /* =====================================================================
+           1. PENGATURAN TEMA (AUTO SIANG/MALAM + TOGGLE MANUAL)
+           Ubah THEME_MODE ke 'dark' jika ingin mode malam tampil terus.
+           ===================================================================== */
+        const THEME_MODE = 'auto'; // 'auto' | 'dark' | 'light'
+        const themeMeta = document.getElementById('theme-color-meta');
+        const themeToggle = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
 
-            if (isDay) {
-                document.documentElement.classList.add('light-theme');
-                themeMeta.setAttribute('content', '#eef4fc');
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let cw = 0, ch = 0, dpr = 1;
+        let nodes = [];
+        let packets = [];
+        let pings = [];
+        let animFrameId = null;
+        let canvasActive = true;
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        let palette = {
+            node: '56, 189, 248',
+            nodeAlt: '34, 197, 94',
+            link: '96, 165, 250',
+            packet: '125, 211, 252',
+            alphaMult: 1
+        };
+
+        function readVar(name, fallback) {
+            const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace(/^["']|["']$/g, '');
+            return val || fallback;
+        }
+
+        function refreshCanvasPalette() {
+            palette.node = readVar('--canvas-node', '56, 189, 248');
+            palette.nodeAlt = readVar('--canvas-node-alt', '34, 197, 94');
+            palette.link = readVar('--canvas-link', '96, 165, 250');
+            palette.packet = readVar('--canvas-packet', '125, 211, 252');
+            palette.alphaMult = parseFloat(readVar('--canvas-alpha-mult', '1')) || 1;
+        }
+
+        function setTheme(isLight) {
+            document.documentElement.classList.toggle('light-theme', isLight);
+            themeMeta.setAttribute('content', isLight ? '#eaf1fb' : '#040d1f');
+            iconSun.style.display = isLight ? 'none' : 'block';
+            iconMoon.style.display = isLight ? 'block' : 'none';
+            refreshCanvasPalette();
+            if (reducedMotion && cw > 0) renderStaticFrame();
+        }
+
+        function initTheme() {
+            if (THEME_MODE === 'dark') {
+                setTheme(false);
+            } else if (THEME_MODE === 'light') {
+                setTheme(true);
             } else {
-                document.documentElement.classList.remove('light-theme');
-                themeMeta.setAttribute('content', '#06142e');
+                const hour = new Date().getHours();
+                setTheme(hour >= 6 && hour < 18);
             }
         }
-        applyTimeBasedTheme();
 
+        themeToggle.addEventListener('click', () => {
+            const currentlyLight = document.documentElement.classList.contains('light-theme');
+            setTheme(!currentlyLight);
+        });
+
+        /* =====================================================================
+           2. ANIMASI CANVAS JARINGAN CLOUD SERVER & PAKET DATA
+           ===================================================================== */
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cw = window.innerWidth;
+            ch = window.innerHeight;
+            canvas.width = Math.floor(cw * dpr);
+            canvas.height = Math.floor(ch * dpr);
+            canvas.style.width = cw + 'px';
+            canvas.style.height = ch + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            initNodes();
+            if (reducedMotion) renderStaticFrame();
+        }
+
+        function initNodes() {
+            const count = Math.min(46, Math.max(20, Math.floor((cw * ch) / 28000)));
+            nodes = [];
+            for (let i = 0; i < count; i++) {
+                nodes.push({
+                    x: Math.random() * cw,
+                    y: Math.random() * ch,
+                    vx: (Math.random() - 0.5) * 0.34,
+                    vy: (Math.random() - 0.5) * 0.34,
+                    r: Math.random() * 1.9 + 1.4,
+                    isAlt: Math.random() < 0.24,
+                    pulse: Math.random() * Math.PI * 2
+                });
+            }
+            packets = [];
+            pings = [];
+        }
+
+        function spawnPacket(edges) {
+            if (!edges.length || packets.length >= 16) return;
+            const edge = edges[Math.floor(Math.random() * edges.length)];
+            const reverse = Math.random() < 0.5;
+            packets.push({
+                from: reverse ? edge.b : edge.a,
+                to: reverse ? edge.a : edge.b,
+                t: 0,
+                speed: 0.012 + Math.random() * 0.016,
+                isGreen: Math.random() < 0.28
+            });
+        }
+
+        function renderStaticFrame() {
+            ctx.clearRect(0, 0, cw, ch);
+            const maxDist = Math.min(200, Math.max(125, cw * 0.145));
+            const m = palette.alphaMult;
+
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * 0.26 * m;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.strokeStyle = `rgba(${palette.link}, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            for (const n of nodes) {
+                const rgb = n.isAlt ? palette.nodeAlt : palette.node;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, ${(0.78 * m).toFixed(3)})`;
+                ctx.fill();
+            }
+        }
+
+        function drawNetwork() {
+            if (!canvasActive) return;
+            ctx.clearRect(0, 0, cw, ch);
+
+            const maxDist = Math.min(200, Math.max(125, cw * 0.145));
+            const m = palette.alphaMult;
+            const edges = [];
+
+            for (const n of nodes) {
+                n.x += n.vx;
+                n.y += n.vy;
+                n.pulse += 0.025;
+
+                if (n.x < -10) n.x = cw + 10;
+                if (n.x > cw + 10) n.x = -10;
+                if (n.y < -10) n.y = ch + 10;
+                if (n.y > ch + 10) n.y = -10;
+            }
+
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * 0.28 * m;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.strokeStyle = `rgba(${palette.link}, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        edges.push({ a, b });
+                    }
+                }
+
+                if (pointer.active) {
+                    const pdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+                    if (pdist < 175) {
+                        const pa = (1 - pdist / 175) * 0.42 * m;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.strokeStyle = `rgba(${palette.node}, ${pa.toFixed(3)})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            if (Math.random() < 0.14) spawnPacket(edges);
+
+            for (let i = packets.length - 1; i >= 0; i--) {
+                const p = packets[i];
+                p.t += p.speed;
+                if (p.t >= 1) {
+                    pings.push({ x: p.to.x, y: p.to.y, r: 2, alpha: 0.65, isGreen: p.isGreen });
+                    packets.splice(i, 1);
+                    continue;
+                }
+                const x = p.from.x + (p.to.x - p.from.x) * p.t;
+                const y = p.from.y + (p.to.y - p.from.y) * p.t;
+                const tailT = Math.max(0, p.t - 0.16);
+                const tx = p.from.x + (p.to.x - p.from.x) * tailT;
+                const ty = p.from.y + (p.to.y - p.from.y) * tailT;
+                const rgb = p.isGreen ? palette.nodeAlt : palette.packet;
+
+                const grad = ctx.createLinearGradient(tx, ty, x, y);
+                grad.addColorStop(0, `rgba(${rgb}, 0)`);
+                grad.addColorStop(1, `rgba(${rgb}, ${(0.95 * m).toFixed(3)})`);
+
+                ctx.beginPath();
+                ctx.moveTo(tx, ty);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, ${(0.95 * m).toFixed(3)})`;
+                ctx.fill();
+            }
+
+            for (let i = pings.length - 1; i >= 0; i--) {
+                const pg = pings[i];
+                pg.r += 0.65;
+                pg.alpha -= 0.022;
+                if (pg.alpha <= 0) {
+                    pings.splice(i, 1);
+                    continue;
+                }
+                const rgb = pg.isGreen ? palette.nodeAlt : palette.node;
+                ctx.beginPath();
+                ctx.arc(pg.x, pg.y, pg.r, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(${rgb}, ${(pg.alpha * m).toFixed(3)})`;
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+            }
+
+            for (const n of nodes) {
+                const rgb = n.isAlt ? palette.nodeAlt : palette.node;
+                const glow = 0.22 + 0.14 * Math.sin(n.pulse);
+
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r * 3.1, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, ${(glow * 0.45 * m).toFixed(3)})`;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, ${(0.82 * m).toFixed(3)})`;
+                ctx.fill();
+            }
+
+            animFrameId = requestAnimationFrame(drawNetwork);
+        }
+
+        function stopCanvas() {
+            canvasActive = false;
+            if (animFrameId !== null) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => {
+            pointer.active = false;
+        });
+
+        initTheme();
+        resizeCanvas();
+        if (!reducedMotion) {
+            animFrameId = requestAnimationFrame(drawNetwork);
+        } else {
+            stopCanvas();
+        }
+
+        /* =====================================================================
+           3. LOGIKA PROGRESS BAR & PEMUATAN IFRAME GAS
+           ===================================================================== */
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
         const progressContainer = document.getElementById('progress-container');
@@ -530,7 +1648,11 @@
         const loaderWrapper = document.getElementById('loader-wrapper');
         const iframe = document.getElementById('app-frame');
 
-        // Ambil parameter URL jika ada (contoh: ?page=admin)
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+
+        // Ambil parameter URL jika ada (contoh: ?page=admin atau ?page=login)
         const currentQueryString = window.location.search;
         const baseGasUrl = "https://script.google.com/macros/s/AKfycbynfFwlMobaKgd9zrF059QM2JDG5QssCNOIeZIXLX7KnCHkYs3jkwTjO-tV4Xdla3WO/exec";
 
@@ -545,27 +1667,39 @@
             progressContainer.setAttribute('aria-valuenow', String(displayValue));
         }
 
-        function updateStatus(value) {
-            if (value < 25) {
-                statusText.innerText = "Menghubungkan ke server portal…";
-            } else if (value < 55) {
-                statusText.innerText = "Menyinkronkan daftar sekolah…";
-            } else if (value < 85) {
-                statusText.innerText = "Menyiapkan antarmuka E-Rapor…";
+        function updateStepsAndStatus(value) {
+            step1.classList.remove('is-active', 'is-done');
+            step2.classList.remove('is-active', 'is-done');
+            step3.classList.remove('is-active', 'is-done');
+
+            if (value < 32) {
+                step1.classList.add('is-active');
+                statusText.innerText = "Menghubungkan ke cloud gateway…";
+            } else if (value < 68) {
+                step1.classList.add('is-done');
+                step2.classList.add('is-active');
+                statusText.innerText = "Menyinkronkan data sekolah…";
+            } else if (value < 100) {
+                step1.classList.add('is-done');
+                step2.classList.add('is-done');
+                step3.classList.add('is-active');
+                statusText.innerText = "Menyiapkan antarmuka portal…";
             } else {
-                statusText.innerText = "Memvalidasi koneksi aman…";
+                step1.classList.add('is-done');
+                step2.classList.add('is-done');
+                step3.classList.add('is-done');
             }
         }
 
-        // Simulasi Progres Pemuatan Halus
         const simulationInterval = setInterval(() => {
             if (progress < 100) {
-                progress += Math.random() * 9 + 2.5;
+                progress += Math.random() * 8.5 + 2.4;
                 if (progress > 100) progress = 100;
                 updateProgress(progress);
-                updateStatus(progress);
+                updateStepsAndStatus(progress);
             } else {
                 clearInterval(simulationInterval);
+                updateStepsAndStatus(100);
                 statusText.innerText = "Portal siap digunakan.";
                 badgeText.innerText = "Online • Koneksi Aman";
                 onlineBadge.classList.add('is-ready');
@@ -582,13 +1716,14 @@
             }
         }, 140);
 
-        // Membuka Aplikasi Secara Inline Tanpa Berpindah Tab
+        // Membuka aplikasi secara inline & mematikan animasi latar agar ringan
         launchButton.addEventListener('click', function () {
             loaderWrapper.classList.add('is-hidden');
             iframe.classList.add('is-visible');
             setTimeout(() => {
+                stopCanvas();
                 loaderWrapper.style.display = 'none';
-            }, 650);
+            }, 680);
         });
     </script>
 
