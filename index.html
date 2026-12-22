@@ -1054,42 +1054,6 @@
             color: var(--color-success);
         }
 
-        /* --- Tombol Peluncur Aplikasi --- */
-        .launch-btn {
-            display: none;
-            width: 100%;
-            margin-top: 22px;
-            padding: 13px 26px;
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: linear-gradient(135deg, #144ce6, #0b2c86);
-            border: 1px solid rgba(147, 197, 253, 0.28);
-            border-radius: 13px;
-            cursor: pointer;
-            box-shadow: 0 12px 28px -6px rgba(20, 76, 230, 0.6);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            animation: buttonEntrance 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-
-        .launch-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.08);
-            box-shadow: 0 16px 32px -6px rgba(20, 76, 230, 0.78);
-        }
-
-        .launch-btn:active {
-            transform: translateY(0) scale(0.98);
-        }
-
-        @keyframes buttonEntrance {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         /* =====================================================================
            FRAME APLIKASI UTAMA (INLINE DI GITHUB PAGES)
            ===================================================================== */
@@ -1324,8 +1288,6 @@
                     <span class="progress-text" id="progress-text">0%</span>
                 </div>
 
-                <!-- Tombol Pemicu Inline (Satu Tab Browser) -->
-                <button type="button" class="launch-btn" id="launch-button">Masuk Aplikasi &nbsp;↗</button>
             </div>
         </div>
 
@@ -1636,7 +1598,7 @@
         }
 
         /* =====================================================================
-           3. LOGIKA PROGRESS BAR & PEMUATAN IFRAME GAS
+           3. LOGIKA PROGRESS BAR, AUTO-REDIRECT & PEMUATAN IFRAME GAS
            ===================================================================== */
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
@@ -1644,7 +1606,6 @@
         const statusText = document.getElementById('loading-status');
         const onlineBadge = document.getElementById('online-badge');
         const badgeText = document.getElementById('badge-text');
-        const launchButton = document.getElementById('launch-button');
         const loaderWrapper = document.getElementById('loader-wrapper');
         const iframe = document.getElementById('app-frame');
 
@@ -1656,9 +1617,29 @@
         const currentQueryString = window.location.search;
         const baseGasUrl = "https://script.google.com/macros/s/AKfycbynfFwlMobaKgd9zrF059QM2JDG5QssCNOIeZIXLX7KnCHkYs3jkwTjO-tV4Xdla3WO/exec";
 
+        let progress = 0;
+        let srcAssigned = false;
+        let iframeReady = false;
+        let hasFinished = false;
+        let hasEntered = false;
+        let forceProceed = false;
+
+        // Pantau kapan dashboard GAS selesai dimuat di dalam iframe
+        iframe.addEventListener('load', () => {
+            const currentSrc = iframe.getAttribute('src') || '';
+            if (srcAssigned && currentSrc.startsWith('http')) {
+                iframeReady = true;
+            }
+        });
+
+        // Mulai muat iframe di belakang layar
+        srcAssigned = true;
         iframe.src = baseGasUrl + currentQueryString;
 
-        let progress = 0;
+        // Batas waktu tunggu maksimal (7 detik) agar tidak tertahan di 98%
+        const fallbackTimer = setTimeout(() => {
+            forceProceed = true;
+        }, 7000);
 
         function updateProgress(value) {
             const displayValue = Math.floor(value);
@@ -1683,7 +1664,9 @@
                 step1.classList.add('is-done');
                 step2.classList.add('is-done');
                 step3.classList.add('is-active');
-                statusText.innerText = "Menyiapkan antarmuka portal…";
+                statusText.innerText = (!iframeReady && value >= 95)
+                    ? "Memuat tampilan dashboard…"
+                    : "Menyiapkan antarmuka portal…";
             } else {
                 step1.classList.add('is-done');
                 step2.classList.add('is-done');
@@ -1691,40 +1674,61 @@
             }
         }
 
-        const simulationInterval = setInterval(() => {
-            if (progress < 100) {
-                progress += Math.random() * 8.5 + 2.4;
-                if (progress > 100) progress = 100;
-                updateProgress(progress);
-                updateStepsAndStatus(progress);
-            } else {
-                clearInterval(simulationInterval);
-                updateStepsAndStatus(100);
-                statusText.innerText = "Portal siap digunakan.";
-                badgeText.innerText = "Online • Koneksi Aman";
-                onlineBadge.classList.add('is-ready');
-                progressText.classList.add('is-ready');
-
-                const successColor = getComputedStyle(document.documentElement).getPropertyValue('--color-success').trim();
-                progressBar.classList.add('is-ready');
-                progressBar.style.background = successColor;
-                progressBar.style.animation = 'successPulse 1.5s ease-out infinite';
-
-                setTimeout(() => {
-                    launchButton.style.display = "inline-block";
-                }, 320);
-            }
-        }, 140);
-
-        // Membuka aplikasi secara inline & mematikan animasi latar agar ringan
-        launchButton.addEventListener('click', function () {
+        // Membuka dashboard secara otomatis & mematikan animasi latar agar ringan
+        function enterDashboard() {
+            if (hasEntered) return;
+            hasEntered = true;
             loaderWrapper.classList.add('is-hidden');
             iframe.classList.add('is-visible');
             setTimeout(() => {
                 stopCanvas();
                 loaderWrapper.style.display = 'none';
             }, 680);
-        });
+        }
+
+        function finishLoading() {
+            if (hasFinished) return;
+            hasFinished = true;
+            clearInterval(simulationInterval);
+            clearTimeout(fallbackTimer);
+
+            updateProgress(100);
+            updateStepsAndStatus(100);
+            statusText.innerText = "Mengalihkan ke dashboard…";
+            badgeText.innerText = "Online • Koneksi Aman";
+            onlineBadge.classList.add('is-ready');
+            progressText.classList.add('is-ready');
+
+            const successColor = getComputedStyle(document.documentElement)
+                .getPropertyValue('--color-success')
+                .trim();
+            progressBar.classList.add('is-ready');
+            progressBar.style.background = successColor;
+            progressBar.style.animation = 'successPulse 1.5s ease-out infinite';
+
+            // Jeda 450ms agar status 100% hijau terlihat halus sebelum masuk dashboard
+            setTimeout(enterDashboard, 450);
+        }
+
+        const simulationInterval = setInterval(() => {
+            if (progress < 95) {
+                progress += Math.random() * 8.5 + 2.4;
+                if (progress > 95) progress = 95;
+                updateProgress(progress);
+                updateStepsAndStatus(progress);
+            } else if (!iframeReady && !forceProceed) {
+                // Tahan perlahan di 95%–98% sampai iframe siap agar tidak tampil layar kosong
+                if (progress < 98) {
+                    progress += 0.35;
+                    if (progress > 98) progress = 98;
+                }
+                updateProgress(progress);
+                updateStepsAndStatus(progress);
+            } else {
+                progress = 100;
+                finishLoading();
+            }
+        }, 140);
     </script>
 
 </body>
