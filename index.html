@@ -1066,7 +1066,7 @@
             height: calc(100dvh + var(--banner-offset));
             border: none;
             z-index: 10;
-            background-color: #ffffff;
+            background-color: var(--bg-base);
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -1121,6 +1121,51 @@
                 animation: none !important;
                 transition-duration: 0.01ms !important;
             }
+        }
+        /* Overlay transisi halus saat pindah Portal Publik <-> Admin */
+        #switch-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(4, 13, 31, 0.52);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        :root.light-theme #switch-overlay {
+            background: rgba(234, 241, 251, 0.62);
+        }
+        #switch-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .switch-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: var(--card-shadow);
+        }
+        .switch-spinner {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--border-spinner);
+            border-top-color: var(--color-cyan);
+            animation: spinSlow 0.8s linear infinite;
         }
     </style>
 </head>
@@ -1306,6 +1351,13 @@
         allow="geolocation; microphone; camera; clipboard-read; clipboard-write; fullscreen; autoplay"
         allowfullscreen>
     </iframe>
+
+    <div id="switch-overlay" aria-live="polite">
+        <div class="switch-pill">
+            <span class="switch-spinner"></span>
+            <span id="switch-text">Berpindah halaman…</span>
+        </div>
+    </div>
 
     <script>
         /* =====================================================================
@@ -1598,7 +1650,7 @@
         }
 
         /* =====================================================================
-           3. LOGIKA PROGRESS BAR, AUTO-REDIRECT & PEMUATAN IFRAME GAS
+           3. LOGIKA PROGRESS BAR, PEMUATAN IFRAME GAS & NAVIGASI DOMAIN TETAP
            ===================================================================== */
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
@@ -1608,35 +1660,130 @@
         const badgeText = document.getElementById('badge-text');
         const loaderWrapper = document.getElementById('loader-wrapper');
         const iframe = document.getElementById('app-frame');
+        const switchOverlay = document.getElementById('switch-overlay');
+        const switchText = document.getElementById('switch-text');
 
         const step1 = document.getElementById('step-1');
         const step2 = document.getElementById('step-2');
         const step3 = document.getElementById('step-3');
 
-        // Ambil parameter URL jika ada (contoh: ?page=admin atau ?page=login)
-        const currentQueryString = window.location.search;
         const baseGasUrl = "https://script.google.com/macros/s/AKfycbynfFwlMobaKgd9zrF059QM2JDG5QssCNOIeZIXLX7KnCHkYs3jkwTjO-tV4Xdla3WO/exec";
 
+        function getPageFromSearch(search) {
+            const p = new URLSearchParams(search || '');
+            return String(p.get('page') || '').toLowerCase() === 'admin' ? 'admin' : 'public';
+        }
+
+        function buildGasUrl(page) {
+            const p = new URLSearchParams(window.location.search);
+            if (page === 'admin') p.set('page', 'admin');
+            else p.delete('page');
+            p.set('embed', '1');
+            return baseGasUrl + '?' + p.toString();
+        }
+
+        function buildBrowserUrl(page) {
+            const p = new URLSearchParams(window.location.search);
+            p.delete('embed');
+            if (page === 'admin') p.set('page', 'admin');
+            else p.delete('page');
+            const qs = p.toString();
+            return window.location.pathname + (qs ? '?' + qs : '');
+        }
+
+        function isAllowedGasOrigin(origin) {
+            if (!origin) return false;
+            return origin === 'https://script.google.com' ||
+                origin === 'https://script.googleusercontent.com' ||
+                /^https:\/\/[a-z0-9-]+(-script|\.script)\.googleusercontent\.com$/i.test(origin);
+        }
+
+        let activePage = getPageFromSearch(window.location.search);
         let progress = 0;
         let srcAssigned = false;
         let iframeReady = false;
         let hasFinished = false;
         let hasEntered = false;
         let forceProceed = false;
+        let isSwitching = false;
+        let switchTimer = null;
 
-        // Pantau kapan dashboard GAS selesai dimuat di dalam iframe
+        function hideSwitchOverlay() {
+            isSwitching = false;
+            if (switchTimer) {
+                clearTimeout(switchTimer);
+                switchTimer = null;
+            }
+            if (switchOverlay) switchOverlay.classList.remove('is-active');
+        }
+
+        function navigateInsideFrame(nextPage, updateHistory) {
+            const targetPage = nextPage === 'admin' ? 'admin' : 'public';
+            activePage = targetPage;
+            isSwitching = true;
+
+            if (switchText) {
+                switchText.textContent = targetPage === 'admin'
+                    ? 'Membuka Panel Administrator…'
+                    : 'Kembali ke Portal Publik…';
+            }
+            if (switchOverlay) switchOverlay.classList.add('is-active');
+
+            if (updateHistory) {
+                window.history.pushState({ page: targetPage }, '', buildBrowserUrl(targetPage));
+            }
+
+            if (switchTimer) clearTimeout(switchTimer);
+            switchTimer = setTimeout(hideSwitchOverlay, 8000);
+
+            iframe.src = buildGasUrl(targetPage);
+        }
+
+        window.addEventListener('message', (event) => {
+            if (!isAllowedGasOrigin(event.origin)) return;
+            const data = event.data;
+            if (!data || typeof data !== 'object') return;
+
+            if (data.type === 'ERAPOR_PING') {
+                if (event.source && typeof event.source.postMessage === 'function') {
+                    event.source.postMessage({ type: 'ERAPOR_WRAPPER_READY', page: activePage }, event.origin);
+                }
+                return;
+            }
+
+            if (data.type === 'ERAPOR_THEME' && (data.theme === 'light' || data.theme === 'dark')) {
+                setTheme(data.theme === 'light');
+                return;
+            }
+
+            if (data.type === 'ERAPOR_NAVIGATE') {
+                const targetPage = data.page === 'admin' ? 'admin' : 'public';
+                if (event.source && typeof event.source.postMessage === 'function') {
+                    event.source.postMessage({ type: 'ERAPOR_NAVIGATE_ACK', page: targetPage }, event.origin);
+                }
+                if (isSwitching && activePage === targetPage) return;
+                navigateInsideFrame(targetPage, true);
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            navigateInsideFrame(getPageFromSearch(window.location.search), false);
+        });
+
         iframe.addEventListener('load', () => {
             const currentSrc = iframe.getAttribute('src') || '';
             if (srcAssigned && currentSrc.startsWith('http')) {
                 iframeReady = true;
             }
+            if (isSwitching) {
+                setTimeout(hideSwitchOverlay, 120);
+            }
         });
 
-        // Mulai muat iframe di belakang layar
+        // Mulai muat iframe di belakang layar (domain pribadi tetap di URL bar)
         srcAssigned = true;
-        iframe.src = baseGasUrl + currentQueryString;
+        iframe.src = buildGasUrl(activePage);
 
-        // Batas waktu tunggu maksimal (7 detik) agar tidak tertahan di 98%
         const fallbackTimer = setTimeout(() => {
             forceProceed = true;
         }, 7000);
@@ -1674,7 +1821,6 @@
             }
         }
 
-        // Membuka dashboard secara otomatis & mematikan animasi latar agar ringan
         function enterDashboard() {
             if (hasEntered) return;
             hasEntered = true;
@@ -1706,7 +1852,6 @@
             progressBar.style.background = successColor;
             progressBar.style.animation = 'successPulse 1.5s ease-out infinite';
 
-            // Jeda 450ms agar status 100% hijau terlihat halus sebelum masuk dashboard
             setTimeout(enterDashboard, 450);
         }
 
@@ -1717,7 +1862,6 @@
                 updateProgress(progress);
                 updateStepsAndStatus(progress);
             } else if (!iframeReady && !forceProceed) {
-                // Tahan perlahan di 95%–98% sampai iframe siap agar tidak tampil layar kosong
                 if (progress < 98) {
                     progress += 0.35;
                     if (progress > 98) progress = 98;
