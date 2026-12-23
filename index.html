@@ -8,6 +8,7 @@
 
     <!-- Favicon SVG Cloud Server E-Rapor Central Portal -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 447 447'%3E%3Cg fill='%234294ff'%3E%3Ccircle cx='105.1' cy='203.9' r='91.8'/%3E%3Ccircle cx='341.1' cy='203.9' r='91.7'/%3E%3Ccircle cx='194.3' cy='111.9' r='103.7'/%3E%3Ccircle cx='309.8' cy='96.3' r='55.1'/%3E%3Crect x='105' y='135' width='236' height='156.5'/%3E%3C/g%3E%3Crect x='83' y='143.5' width='281' height='295' rx='14' fill='%2329343f'/%3E%3Cg fill='%23545c66'%3E%3Crect x='107' y='169' width='233' height='63' rx='12'/%3E%3Crect x='107' y='259.5' width='233' height='62.5' rx='12'/%3E%3Crect x='107' y='350' width='233' height='63' rx='12'/%3E%3C/g%3E%3Cg fill='%23434a54'%3E%3Crect x='235' y='194' width='80' height='13' rx='6.5'/%3E%3Crect x='235' y='285' width='80' height='13' rx='6.5'/%3E%3Crect x='235' y='375' width='80' height='13' rx='6.5'/%3E%3C/g%3E%3Cg fill='%23eb3b48'%3E%3Ccircle cx='135.1' cy='200.1' r='7.5'/%3E%3Ccircle cx='135.1' cy='290.8' r='7.5'/%3E%3Ccircle cx='135.1' cy='381.0' r='7.5'/%3E%3C/g%3E%3Cg fill='%23ffe600'%3E%3Ccircle cx='162.1' cy='200.1' r='7.4'/%3E%3Ccircle cx='162.1' cy='290.6' r='7.4'/%3E%3Ccircle cx='162.1' cy='381.1' r='7.4'/%3E%3C/g%3E%3Cg fill='%2322c269'%3E%3Ccircle cx='188.9' cy='200.1' r='7.5'/%3E%3Ccircle cx='188.9' cy='290.8' r='7.5'/%3E%3Ccircle cx='188.9' cy='381.0' r='7.5'/%3E%3C/g%3E%3Ccircle cx='376.5' cy='335.5' r='54.2' fill='%2322c269'/%3E%3Cpath d='M349.4 334.5L369 353.7L404.3 318.2' fill='none' stroke='%23eff4f7' stroke-width='13.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 447 447'%3E%3Cg fill='%234294ff'%3E%3Ccircle cx='105.1' cy='203.9' r='91.8'/%3E%3Ccircle cx='341.1' cy='203.9' r='91.7'/%3E%3Ccircle cx='194.3' cy='111.9' r='103.7'/%3E%3Ccircle cx='309.8' cy='96.3' r='55.1'/%3E%3Crect x='105' y='135' width='236' height='156.5'/%3E%3C/g%3E%3Crect x='83' y='143.5' width='281' height='295' rx='14' fill='%2329343f'/%3E%3Cg fill='%23545c66'%3E%3Crect x='107' y='169' width='233' height='63' rx='12'/%3E%3Crect x='107' y='259.5' width='233' height='62.5' rx='12'/%3E%3Crect x='107' y='350' width='233' height='63' rx='12'/%3E%3C/g%3E%3Cg fill='%23434a54'%3E%3Crect x='235' y='194' width='80' height='13' rx='6.5'/%3E%3Crect x='235' y='285' width='80' height='13' rx='6.5'/%3E%3Crect x='235' y='375' width='80' height='13' rx='6.5'/%3E%3C/g%3E%3Cg fill='%23eb3b48'%3E%3Ccircle cx='135.1' cy='200.1' r='7.5'/%3E%3Ccircle cx='135.1' cy='290.8' r='7.5'/%3E%3Ccircle cx='135.1' cy='381.0' r='7.5'/%3E%3C/g%3E%3Cg fill='%23ffe600'%3E%3Ccircle cx='162.1' cy='200.1' r='7.4'/%3E%3Ccircle cx='162.1' cy='290.6' r='7.4'/%3E%3Ccircle cx='162.1' cy='381.1' r='7.4'/%3E%3C/g%3E%3Cg fill='%2322c269'%3E%3Ccircle cx='188.9' cy='200.1' r='7.5'/%3E%3Ccircle cx='188.9' cy='290.8' r='7.5'/%3E%3Ccircle cx='188.9' cy='381.0' r='7.5'/%3E%3C/g%3E%3Ccircle cx='376.5' cy='335.5' r='54.2' fill='%2322c269'/%3E%3Cpath d='M349.4 334.5L369 353.7L404.3 318.2' fill='none' stroke='%23eff4f7' stroke-width='13.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,10 +126,19 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-base);
             color: var(--text-primary);
             -webkit-font-smoothing: antialiased;
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+            display: none;
         }
 
         /* =====================================================================
@@ -1056,7 +1066,80 @@
         }
 
         /* =====================================================================
-           FRAME APLIKASI UTAMA (INLINE DI GITHUB PAGES)
+           OVERLAY TRANSISI HALUS ANTAR HALAMAN (PORTAL <-> ADMIN)
+           ===================================================================== */
+        #nav-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(4, 13, 31, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        :root.light-theme #nav-overlay {
+            background: rgba(234, 241, 251, 0.76);
+        }
+
+        #nav-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .nav-overlay-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 28px 34px;
+            border-radius: 22px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .nav-overlay-icon {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+        }
+
+        .nav-overlay-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2.5px solid var(--border-spinner);
+            border-top-color: var(--color-cyan);
+            border-bottom-color: var(--brand-royal);
+            animation: spinSlow 1.2s linear infinite;
+        }
+
+        .nav-overlay-icon svg {
+            width: 40px;
+            height: 40px;
+            display: block;
+            filter: drop-shadow(0 6px 12px rgba(11, 37, 89, 0.35));
+        }
+
+        .nav-overlay-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        /* =====================================================================
+           FRAME APLIKASI UTAMA (INLINE DI SUBDOMAIN)
            ===================================================================== */
         #app-frame {
             position: fixed;
@@ -1067,7 +1150,7 @@
             height: calc(100dvh + var(--banner-offset));
             border: none;
             z-index: 10;
-            background-color: #ffffff;
+            background-color: var(--bg-base);
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -1154,7 +1237,6 @@
         <!-- Layer 4: Server Rack & Cloud Tunnel Vector Silhouette -->
         <div class="cloud-topology" aria-hidden="true">
             <svg class="circuit-svg" viewBox="0 0 1440 800" preserveAspectRatio="none">
-                <!-- Aliran data dari Node Cluster ke Portal Tengah -->
                 <path class="circuit-base" d="M 220 340 C 370 340, 420 260, 560 260" />
                 <path class="circuit-flow" d="M 220 340 C 370 340, 420 260, 560 260" />
 
@@ -1164,7 +1246,6 @@
                 <path class="circuit-base" d="M 220 460 C 370 460, 420 540, 560 540" />
                 <path class="circuit-flow slow" d="M 220 460 C 370 460, 420 540, 560 540" />
 
-                <!-- Aliran data dari Portal Tengah ke Cloud Tunnel Hub -->
                 <path class="circuit-base" d="M 880 260 C 1020 260, 1080 340, 1220 360" />
                 <path class="circuit-flow slow" d="M 880 260 C 1020 260, 1080 340, 1220 360" />
 
@@ -1337,6 +1418,53 @@
         </div>
     </div>
 
+    <!-- Overlay Transisi Halus saat Pindah Portal <-> Admin -->
+    <div id="nav-overlay" aria-hidden="true">
+        <div class="nav-overlay-card">
+            <div class="nav-overlay-icon">
+                <div class="nav-overlay-ring"></div>
+                <svg viewBox="0 0 447 447" aria-hidden="true">
+                    <g fill="#4294ff">
+                        <circle cx="105.1" cy="203.9" r="91.8"/>
+                        <circle cx="341.1" cy="203.9" r="91.7"/>
+                        <circle cx="194.3" cy="111.9" r="103.7"/>
+                        <circle cx="309.8" cy="96.3" r="55.1"/>
+                        <rect x="105" y="135" width="236" height="156.5"/>
+                    </g>
+                    <rect x="83" y="143.5" width="281" height="295" rx="14" fill="#29343f"/>
+                    <g fill="#545c66">
+                        <rect x="107" y="169" width="233" height="63" rx="12"/>
+                        <rect x="107" y="259.5" width="233" height="62.5" rx="12"/>
+                        <rect x="107" y="350" width="233" height="63" rx="12"/>
+                    </g>
+                    <g fill="#434a54">
+                        <rect x="235" y="194" width="80" height="13" rx="6.5"/>
+                        <rect x="235" y="285" width="80" height="13" rx="6.5"/>
+                        <rect x="235" y="375" width="80" height="13" rx="6.5"/>
+                    </g>
+                    <g fill="#eb3b48">
+                        <circle cx="135.1" cy="200.1" r="7.5"/>
+                        <circle cx="135.1" cy="290.8" r="7.5"/>
+                        <circle cx="135.1" cy="381.0" r="7.5"/>
+                    </g>
+                    <g fill="#ffe600">
+                        <circle cx="162.1" cy="200.1" r="7.4"/>
+                        <circle cx="162.1" cy="290.6" r="7.4"/>
+                        <circle cx="162.1" cy="381.1" r="7.4"/>
+                    </g>
+                    <g fill="#22c269">
+                        <circle cx="188.9" cy="200.1" r="7.5"/>
+                        <circle cx="188.9" cy="290.8" r="7.5"/>
+                        <circle cx="188.9" cy="381.0" r="7.5"/>
+                    </g>
+                    <circle cx="376.5" cy="335.5" r="54.2" fill="#22c269"/>
+                    <path d="M349.4 334.5L369 353.7L404.3 318.2" fill="none" stroke="#eff4f7" stroke-width="13.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="nav-overlay-text" id="nav-overlay-text">Membuka halaman…</div>
+        </div>
+    </div>
+
     <!-- Window Target Utama (Mendukung Parameter URL seperti ?page=admin) -->
     <iframe
         id="app-frame"
@@ -1349,7 +1477,6 @@
     <script>
         /* =====================================================================
            1. PENGATURAN TEMA (AUTO SIANG/MALAM + TOGGLE MANUAL)
-           Ubah THEME_MODE ke 'dark' jika ingin mode malam tampil terus.
            ===================================================================== */
         const THEME_MODE = 'auto'; // 'auto' | 'dark' | 'light'
         const themeMeta = document.getElementById('theme-color-meta');
@@ -1637,7 +1764,7 @@
         }
 
         /* =====================================================================
-           3. LOGIKA PROGRESS BAR, AUTO-REDIRECT & PEMUATAN IFRAME GAS
+           3. JEMBATAN NAVIGASI SUBDOMAIN (PORTAL <-> LOGIN ADMIN <-> ADMIN)
            ===================================================================== */
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
@@ -1646,13 +1773,14 @@
         const onlineBadge = document.getElementById('online-badge');
         const badgeText = document.getElementById('badge-text');
         const loaderWrapper = document.getElementById('loader-wrapper');
+        const navOverlay = document.getElementById('nav-overlay');
+        const navOverlayText = document.getElementById('nav-overlay-text');
         const iframe = document.getElementById('app-frame');
 
         const step1 = document.getElementById('step-1');
         const step2 = document.getElementById('step-2');
         const step3 = document.getElementById('step-3');
 
-        // Ambil parameter URL jika ada (contoh: ?page=admin atau ?page=login)
         const currentQueryString = window.location.search;
         const baseGasUrl = "https://script.google.com/macros/s/AKfycbynfFwlMobaKgd9zrF059QM2JDG5QssCNOIeZIXLX7KnCHkYs3jkwTjO-tV4Xdla3WO/exec";
 
@@ -1662,20 +1790,149 @@
         let hasFinished = false;
         let hasEntered = false;
         let forceProceed = false;
+        let navFallbackTimer = null;
+        let currentPage = (new URLSearchParams(window.location.search).get('page') === 'admin') ? 'admin' : 'public';
 
-        // Pantau kapan dashboard GAS selesai dimuat di dalam iframe
+        function isTrustedGasOrigin(origin) {
+            if (!origin) return false;
+            if (origin === window.location.origin) return true;
+            return /^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)*googleusercontent\.com)$/i.test(origin);
+        }
+
+        function getWrapperBaseUrl() {
+            return window.location.origin + window.location.pathname;
+        }
+
+        function buildSubdomainUrl(page) {
+            const url = new URL(window.location.href);
+            url.hash = '';
+            if (page === 'admin') {
+                url.searchParams.set('page', 'admin');
+            } else {
+                url.searchParams.delete('page');
+            }
+            return url.pathname + url.search;
+        }
+
+        function buildGasTargetUrl(page) {
+            const url = new URL(baseGasUrl);
+            const current = new URLSearchParams(window.location.search);
+            current.forEach((value, key) => {
+                if (key !== 'page') url.searchParams.set(key, value);
+            });
+            if (page === 'admin') {
+                url.searchParams.set('page', 'admin');
+            } else {
+                url.searchParams.delete('page');
+            }
+            return url.toString();
+        }
+
+        function showNavOverlay(page) {
+            if (navFallbackTimer) clearTimeout(navFallbackTimer);
+            navOverlayText.textContent = (page === 'admin')
+                ? 'Membuka panel admin…'
+                : 'Kembali ke portal pengguna…';
+            navOverlay.classList.add('is-active');
+            navFallbackTimer = setTimeout(hideNavOverlay, 6000);
+        }
+
+        function hideNavOverlay() {
+            if (navFallbackTimer) {
+                clearTimeout(navFallbackTimer);
+                navFallbackTimer = null;
+            }
+            navOverlay.classList.remove('is-active');
+        }
+
+        function navigateFrame(page, pushHistory) {
+            const targetPage = (page === 'admin') ? 'admin' : 'public';
+            currentPage = targetPage;
+            if (pushHistory) {
+                try {
+                    window.history.pushState({ page: targetPage }, '', buildSubdomainUrl(targetPage));
+                } catch (err) {}
+            }
+            showNavOverlay(targetPage);
+            iframeReady = false;
+            srcAssigned = true;
+            iframe.src = buildGasTargetUrl(targetPage);
+        }
+
+        // Listener dipasang SEBELUM iframe.src diisi agar ping pertama tidak terlewat
+        window.addEventListener('message', (ev) => {
+            if (!ev.data || typeof ev.data !== 'object') return;
+            if (!isTrustedGasOrigin(ev.origin)) return;
+
+            const reply = (payload) => {
+                try {
+                    if (ev.source && typeof ev.source.postMessage === 'function') {
+                        ev.source.postMessage(payload, '*');
+                    }
+                } catch (err) {}
+            };
+
+            if (ev.data.type === 'ERAPOR_PING') {
+                reply({
+                    type: 'ERAPOR_WRAPPER_READY',
+                    wrapperUrl: getWrapperBaseUrl(),
+                    page: currentPage
+                });
+                return;
+            }
+
+            if (ev.data.type === 'ERAPOR_THEME') {
+                if (ev.data.theme === 'light' || ev.data.theme === 'dark') {
+                    setTheme(ev.data.theme === 'light');
+                }
+                return;
+            }
+
+            if (ev.data.type === 'ERAPOR_SET_URL') {
+                const syncedPage = (ev.data.page === 'admin') ? 'admin' : 'public';
+                currentPage = syncedPage;
+                try {
+                    window.history.replaceState({ page: syncedPage }, '', buildSubdomainUrl(syncedPage));
+                } catch (err) {}
+                reply({
+                    type: 'ERAPOR_WRAPPER_READY',
+                    wrapperUrl: getWrapperBaseUrl(),
+                    page: currentPage
+                });
+                return;
+            }
+
+            if (ev.data.type === 'ERAPOR_NAVIGATE') {
+                const targetPage = (ev.data.page === 'admin') ? 'admin' : 'public';
+                reply({ type: 'ERAPOR_NAVIGATE_ACK', page: targetPage });
+                const paramPage = (new URLSearchParams(window.location.search).get('page') === 'admin') ? 'admin' : 'public';
+                navigateFrame(targetPage, paramPage !== targetPage);
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            const paramPage = (new URLSearchParams(window.location.search).get('page') === 'admin') ? 'admin' : 'public';
+            if (paramPage !== currentPage || !hasEntered) {
+                navigateFrame(paramPage, false);
+            }
+        });
+
+        /* =====================================================================
+           4. LOGIKA PROGRESS BAR, AUTO-REDIRECT & PEMUATAN IFRAME GAS
+           ===================================================================== */
         iframe.addEventListener('load', () => {
             const currentSrc = iframe.getAttribute('src') || '';
             if (srcAssigned && currentSrc.startsWith('http')) {
                 iframeReady = true;
+                if (hasEntered) {
+                    hideNavOverlay();
+                }
             }
         });
 
-        // Mulai muat iframe di belakang layar
         srcAssigned = true;
         iframe.src = baseGasUrl + currentQueryString;
 
-        // Batas waktu tunggu maksimal (7 detik) agar tidak tertahan di 98%
         const fallbackTimer = setTimeout(() => {
             forceProceed = true;
         }, 7000);
@@ -1713,7 +1970,6 @@
             }
         }
 
-        // Membuka dashboard secara otomatis & mematikan animasi latar agar ringan
         function enterDashboard() {
             if (hasEntered) return;
             hasEntered = true;
@@ -1745,7 +2001,6 @@
             progressBar.style.background = successColor;
             progressBar.style.animation = 'successPulse 1.5s ease-out infinite';
 
-            // Jeda 450ms agar status 100% hijau terlihat halus sebelum masuk dashboard
             setTimeout(enterDashboard, 450);
         }
 
@@ -1756,7 +2011,6 @@
                 updateProgress(progress);
                 updateStepsAndStatus(progress);
             } else if (!iframeReady && !forceProceed) {
-                // Tahan perlahan di 95%–98% sampai iframe siap agar tidak tampil layar kosong
                 if (progress < 98) {
                     progress += 0.35;
                     if (progress > 98) progress = 98;
